@@ -1,0 +1,24 @@
+.modal {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.modal-content {
+  transition: all 0.3s ease;
+  transform: scale(0.9);
+}
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal.active .modal-content {
+  transform: scale(1);
+}
+.sidebar-transition {
+  transition: transform 0.3s ease-in-out;
+}
+.modal-transition {
+  transition: opacity 0.3s ease-in-out;
+}
+
+#alert {
+  display: none;
+}

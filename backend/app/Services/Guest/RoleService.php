@@ -14,12 +14,13 @@ class RoleService
         //
     }
 
-    public function handle($isAuthenticated){
-        $redirectTo=[
-            'admin'=>env('SPA')."/pages/admin/dashboard.html",
-            'user'=>env('SPA')."/pages/user/dashboard.html",
+    public function handle($isAuthenticated)
+    {
+        $redirectTo = [
+            'admin' => env('SPA').'/pages/admin/dashboard.html',
+            'user' => env('SPA').'/pages/user/dashboard.html',
         ];
-        if(!$isAuthenticated){
+        if (! $isAuthenticated) {
             return response()->json([
                 'message' => 'The provided credentials do not match our records.',
             ], 401);
@@ -27,11 +28,11 @@ class RoleService
 
         $user = Auth::user();
         $role = $user->role;
-        if(array_key_exists($role,$redirectTo)){
+        if (array_key_exists($role, $redirectTo)) {
             return response()->json([
-                'result'=>'success',
+                'result' => 'success',
                 'message' => 'Login successful',
-                'route'=>$redirectTo[$role],
+                'route' => $redirectTo[$role],
             ], 200);
         }
     }

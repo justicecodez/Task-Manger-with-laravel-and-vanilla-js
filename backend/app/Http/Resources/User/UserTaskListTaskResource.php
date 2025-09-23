@@ -15,13 +15,13 @@ class UserTaskListTaskResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=>$this->id,
+            'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'status'=>$this->status,
-            'priority'=>$this->priority,
-            'due_date' => date('F j, Y',strtotime($this->due_date)),
-            'task_title'=>$this->task_title,
+            'status' => $this->status,
+            'priority' => $this->priority,
+            'due_date' => date('F j, Y', strtotime($this->due_date)),
+            'task_title' => $this->task_title,
         ];
     }
 }

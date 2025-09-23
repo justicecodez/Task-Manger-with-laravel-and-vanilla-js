@@ -23,11 +23,11 @@ class UserUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'=>'required|string|max:255',
-            'description'=>'nullable|string|required|',
-            'status'=>'required|string|in:on_hold,in_progress,completed',
-            'priority'=>'required|string|in:low,medium,high',
-            'due_date'=>'required|date',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string|required|',
+            'status' => 'required|string|in:on_hold,in_progress,completed',
+            'priority' => 'required|string|in:low,medium,high',
+            'due_date' => 'required|date',
         ];
     }
 }

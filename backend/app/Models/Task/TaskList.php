@@ -3,14 +3,16 @@
 namespace App\Models\Task;
 
 use App\Models\User\User;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class TaskList extends Model
 {
-    public $table="tasklists";
+    public $table = 'tasklists';
+
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'title',
         'priority',
         'status',
@@ -25,11 +27,13 @@ class TaskList extends Model
         return $this->hasMany(TaskList::class);
     }
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function task() {
+    public function task()
+    {
         return $this->belongsTo(Task::class);
     }
 }

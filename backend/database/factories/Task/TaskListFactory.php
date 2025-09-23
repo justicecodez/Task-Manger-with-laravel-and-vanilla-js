@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class TaskListFactory extends Factory
 {
     protected $model = TaskList::class;
+
     /**
      * Define the model's default state.
      *
@@ -25,9 +26,9 @@ class TaskListFactory extends Factory
             'task_id' => Task::factory(),
             'title' => $this->faker->sentence(2),
             'description' => $this->faker->paragraph(),
-            'priority' => $this->faker->randomElement(['low','medium','high']),
-            'status' => $this->faker->randomElement(['on_hold','in_progress','completed']),
-            'due_date' => $this->faker->dateTimeBetween('now','+1 month'),
+            'priority' => $this->faker->randomElement(['low', 'medium', 'high']),
+            'status' => $this->faker->randomElement(['on_hold', 'in_progress', 'completed']),
+            'due_date' => $this->faker->dateTimeBetween('now', '+1 month'),
         ];
     }
 }

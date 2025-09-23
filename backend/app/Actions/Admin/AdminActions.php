@@ -33,8 +33,10 @@ class AdminActions
         $task = $this->task->find($id);
         if ($task) {
             $task->delete();
+
             return true;
         }
+
         return false;
     }
 
@@ -43,8 +45,10 @@ class AdminActions
         $task = $this->task->find($id);
         if ($task) {
             $task->update($data);
+
             return $task;
         }
+
         return null;
     }
 

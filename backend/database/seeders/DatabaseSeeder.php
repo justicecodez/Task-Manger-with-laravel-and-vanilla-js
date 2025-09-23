@@ -19,29 +19,28 @@ class DatabaseSeeder extends Seeder
         $admin = User::factory()->admin()->create([
             'name' => 'Admin User',
             'email' => 'admin@example.com',
-            'password' => bcrypt('admin123')
+            'password' => bcrypt('admin123'),
         ]);
 
         // Create 1 Regular User
         $user = User::factory()->create([
             'name' => 'Regular User',
             'email' => 'user@example.com',
-            'password' => bcrypt('user123')
+            'password' => bcrypt('user123'),
         ]);
 
         // Admin creates 3 Tasks
         $tasks = Task::factory(3)->create([
-            'user_id' => $admin->id
+            'user_id' => $admin->id,
         ]);
 
         // Regular user creates 2 TaskLists for each task
         foreach ($tasks as $task) {
             TaskList::factory(2)->create([
                 'user_id' => $user->id, // only users create tasklists
-                'task_id' => $task->id
+                'task_id' => $task->id,
             ]);
         }
-
 
         // User::factory()->create([
         //     'name' => 'Test User',

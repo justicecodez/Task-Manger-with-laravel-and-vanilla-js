@@ -2,12 +2,13 @@
 
 namespace App\Models\Task;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
     use HasFactory;
+
     protected $fillable = ['title', 'description', 'user_id'];
 
     public function tasklists()
@@ -15,7 +16,8 @@ class Task extends Model
         return $this->hasMany(TaskList::class);
     }
 
-    public function tasks() {
+    public function tasks()
+    {
         return $this->hasMany(Task::class);
     }
 }

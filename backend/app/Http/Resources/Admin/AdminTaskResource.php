@@ -15,10 +15,10 @@ class AdminTaskResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=>$this->id,
+            'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'created_at' => date('F j, Y',strtotime($this->created_at)),
+            'created_at' => date('F j, Y', strtotime($this->created_at)),
         ];
     }
 }

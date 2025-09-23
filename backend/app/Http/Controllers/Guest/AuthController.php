@@ -11,25 +11,29 @@ use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    public function login(Request $request, LoginRequest $loginRequest, LoginRegisterAction $loginRegisterAction, RoleService $roleService){
+    public function login(Request $request, LoginRequest $loginRequest, LoginRegisterAction $loginRegisterAction, RoleService $roleService)
+    {
         $credentials = $loginRequest->validated();
-        $isAuthenticated=$loginRegisterAction->login($credentials);
+        $isAuthenticated = $loginRegisterAction->login($credentials);
         $request->session()->regenerate();
+
         return $roleService->handle($isAuthenticated);
     }
 
-    public function register(RegisterRequest $registerRequest, LoginRegisterAction $loginRegisterAction){
+    public function register(RegisterRequest $registerRequest, LoginRegisterAction $loginRegisterAction)
+    {
         $data = $registerRequest->validated();
-        $isRegistered=$loginRegisterAction->register($data);
-        if (!$isRegistered) {
+        $isRegistered = $loginRegisterAction->register($data);
+        if (! $isRegistered) {
             return response()->json([
-                'result'=>'error',
+                'result' => 'error',
                 'message' => 'User registration failed',
             ], 500);
         }
+
         return response()->json([
-                'result'=>'success',
-                'message' => 'User registered successfully',
+            'result' => 'success',
+            'message' => 'User registered successfully',
         ], 201);
 
     }
